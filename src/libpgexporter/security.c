@@ -1165,6 +1165,13 @@ pgexporter_authenticate_host(char* name, char* host, int port, int tls_mode,
       goto error;
    }
 
+   if (msg->length > SECURITY_BUFFER_SIZE)
+   {
+      pgexporter_log_message(msg);
+      pgexporter_log_error("Security message too large: %ld", msg->length);
+      goto error;
+   }
+
    security_lengths[0] = msg->length;
    memcpy(&security_messages[0], msg->data, msg->length);
 
